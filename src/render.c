@@ -17,7 +17,6 @@ void render_waveform_ssd1306(
         Ns = total_samples;
 
     int spp = Ns / 128;
-    // printf("%d\n", spp);
     if (spp < 1)
         spp = 1;
 
@@ -29,7 +28,6 @@ void render_waveform_ssd1306(
         {
             int idx = (start_index + x * spp + i) % total_samples;
             uint16_t v = samples[idx];
-            // printf("%u ", v);
             if (v < min)
                 min = v;
             if (v > max)
@@ -37,10 +35,6 @@ void render_waveform_ssd1306(
         }
         int y0 = (min) >> 6;
         int y1 = (max) >> 6;
-        // printf("\n%d %d\n", y0, y1);
-        // sleep_ms(1000);
-        // int y0 = 0;
-        // int y1 = 10;
 
         for (int y = y0; y <= y1; y++)
         {

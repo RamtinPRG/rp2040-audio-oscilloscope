@@ -192,31 +192,8 @@ adc_ready:
     lsls r1, #12
     str  r1, [r0, adc_cs]
 
-    /* --- ADC FIFO setup --- */
-
-
     /* --- ADC DMA init --- */
     bl adc_dma_init
-
-    /* --- Activate ADC free-running sampling --- */
-    @ ldr  r2, =0x2000
-    @ ldr  r0, =adc_base
-    @ adds r0, r2
-    @ movs r1, #8
-    @ str  r1, [r0, adc_cs]
-
-@ result:
-@     /* --- print result --- */
-@     ldr  r0, =adc_base
-@     ldr  r1, [r0, adc_result]
-@     lsls r1, #20
-@     lsrs r1, #20
-@     ldr  r0, =num_print
-@     bl printf
-@     b result
-
-@ program_finished:
-@     b program_finished
 
 mainloop:
     /* ------------------------------------------------
@@ -228,11 +205,6 @@ mainloop:
     /* ------------------------------------------------
      * if (!half_ready[safe_half]) continue;
      * ------------------------------------------------ */
-    @ ldr  r1, =half_ready
-    @ lsls r2, r4, #0           /* bool = 1 byte, index = safe_half */
-    @ adds r1, r2
-    @ ldrb r3, [r1]
-    @ cbz  r3, mainloop
     ldr  r1, =half_ready
     adds r1, r4
     ldrb r3, [r1]
